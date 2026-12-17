@@ -1,19 +1,13 @@
 import React from 'react'
-import axios from 'axios'
-import { BASE_URL } from '../utils/constants'
-import { useEffect } from 'react'
 import { useSelector } from 'react-redux'
-import { useNavigate } from 'react-router-dom'
+import EditProfile from './EditProfile'
 
 const Profile = () => {
-  const loggedInUser = useSelector(store=>store.user)
-  const navigate = useNavigate()
-  if(!loggedInUser){
-    navigate('/login')
-  }
-  
+  const user = useSelector(store=>store.user) 
   return (
-    <div>Profile</div>
+    <div>
+      {user?.data && <EditProfile user={user.data}/>}
+    </div>
   )
 }
 

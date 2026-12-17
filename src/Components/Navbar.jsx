@@ -1,9 +1,26 @@
 import React from 'react'
-import { useSelector } from 'react-redux'
-import { Link } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { Link, useNavigate } from 'react-router-dom'
+import { removeUser } from '../utils/userSlice'
+import { BASE_URL } from '../utils/constants'
+import axios from 'axios'
+import { removeFeed } from '../utils/feedSlice'
 
 const Navbar = () => {
   const userData = useSelector((store)=>store.user)
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const handleLogout = async()=>{
+    try {
+      await axios.post(BASE_URL+'/logout',{},{withCredentials:true})
+      dispatch(removeUser())
+      dispatch(removeFeed())
+      navigate('/login')
+    } catch (error) {
+      console.error(error.toJSON())
+    }
+    
+  }
   return (
     <>
     <div className="navbar bg-base-300 shadow-sm">
@@ -11,7 +28,7 @@ const Navbar = () => {
           <a className="btn btn-ghost text-xl">🧑‍💻 DevTinder</a>
         </div>
 
-        {userData && ( <div className="flex gap-2 items-center">
+         {userData?.data && (<div className="flex gap-2 items-center">
           <h2>Welcome {userData.data.firstName}</h2>
           <div className="dropdown dropdown-end mx-4">
             <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
@@ -31,7 +48,7 @@ const Navbar = () => {
                 </Link>
               </li>
               <li><a>Settings</a></li>
-              <li><a>Logout</a></li>
+              <li><a onClick={handleLogout}>Logout</a></li>
             </ul>
           </div>
         </div>)}
