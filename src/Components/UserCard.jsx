@@ -1,7 +1,12 @@
+import axios from 'axios'
 import React from 'react'
+import { BASE_URL } from '../utils/constants'
+import { useDispatch } from 'react-redux'
+import { removeUserFromFeed } from '../utils/feedSlice'
 
 const UserCard = ({ user, className = '' }) => {
-    const { firstName, lastName, age, gender, photoUrl, skills, description } = user
+    const dispatch = useDispatch()
+    const {_id, firstName, lastName, age, gender, photoUrl, skills, description } = user
 
     // skills can be an array or a comma-separated string
     const skillList = Array.isArray(skills)
@@ -9,6 +14,14 @@ const UserCard = ({ user, className = '' }) => {
         : (skills || '').split(',').map((s) => s.trim()).filter(Boolean)
 
     const initials = `${firstName?.[0] ?? ''}${lastName?.[0] ?? ''}`.toUpperCase()
+
+    const sendRequest = async(status,userId)=>{
+        dispatch(removeUserFromFeed(userId))
+        const res = await axios.post(BASE_URL+'/request/send/'+status+'/'+userId,
+            {},
+            {withCredentials:true}
+        )
+    }
 
     return (
         <div
@@ -55,10 +68,10 @@ const UserCard = ({ user, className = '' }) => {
             )}
 
             <div className="flex gap-3">
-                <button className="btn flex-1 rounded-xl border-0 bg-white/20 text-white hover:bg-white/30">
+                <button className="btn flex-1 rounded-xl border-0 bg-white/20 text-white hover:bg-white/30" onClick={()=>{sendRequest('interested',_id)}}>
                     Ignore
                 </button>
-                <button className="btn flex-1 rounded-xl border-0 bg-white text-purple-600 hover:bg-white/90">
+                <button className="btn flex-1 rounded-xl border-0 bg-white text-purple-600 hover:bg-white/90"  onClick={()=>{sendRequest('ignored',_id)}}>
                     Interested
                 </button>
             </div>

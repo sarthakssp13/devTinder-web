@@ -30,7 +30,7 @@ const EditProfile = ({user}) => {
             setIsVisible(true)
             setTimeout(()=>{
                 setIsVisible(false)
-            },3000)
+            },2000)
 
         } catch (error) {
             console.log(error.message)
@@ -39,9 +39,15 @@ const EditProfile = ({user}) => {
     }
   return (
     <>
-    {isVisible && (<div className="alert alert-success flex justify-center w-fit fixed top-16 left-3/7">
+   <div
+        className={`alert alert-success flex justify-center w-fit fixed top-16 left-3/7 ${
+            isVisible
+            ? "opacity-100 translate-y-0 visible transition-transform duration-300 ease-out"
+            : "opacity-0 -translate-y-24 invisible pointer-events-none transition-[opacity,transform] duration-300 ease-out [&]:[transition-delay:0ms,300ms] [&]:[transition-duration:300ms,0ms]"
+        }`}
+    >
         <span>Data Updated Successfully</span>
-    </div>)}
+    </div>
     <div className='flex gap-1 w-fit mx-auto'>
         <div className="card card-border bg-base-300 w-120 p-5 mt-20">
             <h1 className="card-title text-xl justify-center">Edit Profile</h1>
