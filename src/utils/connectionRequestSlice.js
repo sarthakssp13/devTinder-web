@@ -10,9 +10,10 @@ const connectionRequestSlice = createSlice({
         removeConnectionRequest: (state,action)=>{
             const newArr = state.filter((request)=>request._id != action.payload)
             return newArr
-        }
+        },
+        removeAllConnections: (state,action)=>null
     }
 })
 
-export const {addConnectionRequests,removeConnectionRequest} = connectionRequestSlice.actions
+export const {addConnectionRequests,removeConnectionRequest,removeAllConnections} = connectionRequestSlice.actions
 export default connectionRequestSlice.reducer

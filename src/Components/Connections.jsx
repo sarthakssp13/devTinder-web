@@ -16,7 +16,7 @@ const Connections = () => {
     }, [])
     return (
         <div className='w-1/2 mx-auto mt-10'>
-        <h1 className='text-bold text-2xl mb-10'>Connections</h1>
+        <h1 className='font-bold text-2xl mb-10 text-center'>{receivedConnections && receivedConnections.length != 0 ? " Your Connections" : 'You do not have any connections yet'}</h1>
         <ul className="list bg-base-100 rounded-box shadow-md">
             <ul className="list bg-base-100 rounded-box shadow-md flex flex-col gap-2">
                 {receivedConnections && receivedConnections.map((connection)=>{

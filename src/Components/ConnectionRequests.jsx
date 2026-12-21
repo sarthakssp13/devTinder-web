@@ -13,7 +13,7 @@ const ConnectionRequests = () => {
             const connectionRequests = await axios.get(BASE_URL+'/user/requests/received',{withCredentials: true})
             dispatch(addConnectionRequests(connectionRequests.data.data))
         } catch (error) {
-            console.error(error.toJSON())
+            console.log(error.toJSON())
         }
        
     }
@@ -28,7 +28,7 @@ const ConnectionRequests = () => {
     },[])
   return (
     <div className='w-1/2 min-w-[600px] text-center mx-auto mt-10'>
-        <h1 className='text-bold text-2xl mb-10'>{receivedConnectionRequests ? 'Connection Requests for you' : 'No Connection Requests Pending'}</h1>
+        <h1 className='font-bold text-2xl mb-10'>{receivedConnectionRequests ? 'Connection Requests for you' : 'No Pending Connection Requests'}</h1>
         <ul>
             {receivedConnectionRequests && receivedConnectionRequests.map(connectionRequest=>(
                 <li key={connectionRequest._id} className="flex items-center gap-4 rounded-2xl border border-base-300 bg-base-100 p-4">

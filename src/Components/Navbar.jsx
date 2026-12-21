@@ -5,6 +5,8 @@ import { removeUser } from '../utils/userSlice'
 import { BASE_URL } from '../utils/constants'
 import axios from 'axios'
 import { removeFeed } from '../utils/feedSlice'
+import { removeAllConnections } from '../utils/connectionRequestSlice'
+import { removeConnections } from '../utils/connectionsSlice'
 
 const Navbar = () => {
   const userData = useSelector((store)=>store.user)
@@ -15,6 +17,8 @@ const Navbar = () => {
       await axios.post(BASE_URL+'/logout',{},{withCredentials:true})
       dispatch(removeUser())
       dispatch(removeFeed())
+      dispatch(removeConnections())
+      dispatch(removeAllConnections())
       navigate('/login')
     } catch (error) {
       console.error(error.toJSON())

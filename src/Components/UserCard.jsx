@@ -68,10 +68,10 @@ const UserCard = ({ user, className = '' }) => {
             )}
 
             <div className="flex gap-3">
-                <button className="btn flex-1 rounded-xl border-0 bg-white/20 text-white hover:bg-white/30" onClick={()=>{sendRequest('interested',_id)}}>
+                <button className="btn flex-1 rounded-xl border-0 bg-white/20 text-white hover:bg-white/30" onClick={()=>{sendRequest('ignored',_id)}}>
                     Ignore
                 </button>
-                <button className="btn flex-1 rounded-xl border-0 bg-white text-purple-600 hover:bg-white/90"  onClick={()=>{sendRequest('ignored',_id)}}>
+                <button className="btn flex-1 rounded-xl border-0 bg-white text-purple-600 hover:bg-white/90"  onClick={()=>{sendRequest('interested',_id)}}>
                     Interested
                 </button>
             </div>
