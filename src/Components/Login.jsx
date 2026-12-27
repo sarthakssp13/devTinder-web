@@ -52,6 +52,10 @@ const Login = () => {
         }
         
     }
+    const handleLoginSignupToggle = ()=>{
+        setIsLogin(!isLogin)
+        setError('')
+    }
     return (
         <div className="card card-border bg-base-300 w-120 mx-auto mt-40 p-5">
             <h1 className='card-title justify-center'>{isLogin? 'Login': 'SignUp'}</h1>
@@ -85,7 +89,7 @@ const Login = () => {
                 </fieldset>
                 <div className="card-actions justify-center">
                     <button className="btn btn-primary w-full mt-4" onClick={handlelogin}>{isLogin ? 'Login' : 'SignUp'}</button>
-                   <h1 className='text-sm font-bold text-center w-fit mt-3 cursor-pointer' onClick={()=>setIsLogin(!isLogin)}>
+                   <h1 className='text-sm font-bold text-center w-fit mt-3 cursor-pointer' onClick={handleLoginSignupToggle}>
                     { isLogin ? 'New here? Click here to SignUp' : 'Already Have an account? Click here to Login'}
                     </h1>
                 </div>
